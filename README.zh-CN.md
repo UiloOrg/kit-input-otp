@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-input-otp](https://github.com/UiloOrg/kit-input-otp)
-- 文档：[uilo.dev/zh-CN/components/input-otp](https://uilo.dev/zh-CN/components/input-otp)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/input-otp](https://uiloorg.github.io/kit/zh-CN/components/input-otp)
 
 ## 安装
 

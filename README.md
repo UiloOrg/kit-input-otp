@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-input-otp/blob/main/READ
 
 One-time code input with autofill, formatting, boolean/character masking, per-character pattern constraints, indexed separators, per-cell accessible names, form submission and auto-submit when filled.
 
-- Category：Form
-- Since：0.1.0
-- Repository：[UiloOrg/kit-input-otp](https://github.com/UiloOrg/kit-input-otp)
-- Documentation：[uilo.dev/components/input-otp](https://uilo.dev/components/input-otp)
+- Category: Form
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-input-otp](https://github.com/UiloOrg/kit-input-otp)
+- Documentation: [uiloorg.github.io/kit/components/input-otp](https://uiloorg.github.io/kit/components/input-otp)
 
 ## Install
 
