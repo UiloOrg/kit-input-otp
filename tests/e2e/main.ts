@@ -12,6 +12,8 @@ import SeparatorDemo from '../../examples/SeparatorDemo.vue';
 import SizesDemo from '../../examples/SizesDemo.vue';
 import StatesDemo from '../../examples/StatesDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 const demos: Record<string, Component> = {
   basic: BasicDemo,
   sizes: SizesDemo,
@@ -25,8 +27,14 @@ const demos: Record<string, Component> = {
   form: FormDemo,
 };
 
-const requested = new URLSearchParams(window.location.search).get('demo');
-const selected = requested ? [demos[requested] ?? BasicDemo] : Object.values(demos);
+const params = new URLSearchParams(window.location.search);
+const requested = params.get('demo');
+const selected =
+  params.has('coverage') && !requested
+    ? [CoverageDemo]
+    : requested
+      ? [demos[requested] ?? BasicDemo]
+      : Object.values(demos);
 const root = document.querySelector('#app');
 
 if (root) {
