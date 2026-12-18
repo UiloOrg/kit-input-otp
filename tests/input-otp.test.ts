@@ -122,9 +122,11 @@ describe('UInputOtp', () => {
     await vi.waitFor(() => expect(document.activeElement).toBe(cells[2]!.element));
 
     const exposed = wrapper.vm as unknown as {
+      root: HTMLElement | null;
       focus: (index?: number) => void;
       clear: () => void;
     };
+    expect(exposed.root).toBe(wrapper.find('.u-input-otp').element);
     exposed.focus(3);
     expect(document.activeElement).toBe(cells[3]!.element);
     exposed.clear();
@@ -237,6 +239,76 @@ describe('UInputOtp', () => {
     const exposed = wrapper.vm as unknown as { blur: () => void };
     exposed.blur();
     expect(document.activeElement).not.toBe(cells[0]!.element);
+    wrapper.unmount();
+  });
+
+  it('单格收到多字符时按格分发后续字符', async () => {
+    const wrapper = mountOtp({ length: 4 });
+    const cell = wrapper.findAll('input')[0]!;
+    await cell.setValue('123');
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['123']);
+    await vi.waitFor(() => {
+      const cells = wrapper.findAll('input');
+      expect(cells.map((item) => (item.element as HTMLInputElement).value).join('')).toBe('123');
+    });
+    wrapper.unmount();
+  });
+
+  it('Delete 清空当前格，只读时忽略', async () => {
+    const wrapper = mountOtp({ length: 4, modelValue: '1234' });
+    const cell = wrapper.findAll('input')[1]!;
+    cell.element.focus();
+    await cell.trigger('keydown', { key: 'Delete' });
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['134']);
+    await vi.waitFor(() =>
+      expect((wrapper.findAll('input')[1]!.element as HTMLInputElement).value).toBe(''),
+    );
+
+    const readonly = mountOtp({ length: 4, modelValue: '1234', readOnly: true });
+    await readonly.findAll('input')[1]!.trigger('keydown', { key: 'Delete' });
+    expect(readonly.emitted('update:modelValue')).toBeUndefined();
+    wrapper.unmount();
+    readonly.unmount();
+  });
+
+  it('外部值与长度变化同步到各格', async () => {
+    const wrapper = mountOtp({ length: 6, modelValue: '12' });
+    await wrapper.setProps({ modelValue: '12345' });
+    await vi.waitFor(() => {
+      const values = wrapper
+        .findAll('input')
+        .map((cell) => (cell.element as HTMLInputElement).value);
+      expect(values.join('')).toBe('12345');
+    });
+
+    await wrapper.setProps({ length: 4 });
+    await vi.waitFor(() => {
+      const cells = wrapper.findAll('input');
+      expect(cells).toHaveLength(4);
+      expect(cells.map((cell) => (cell.element as HTMLInputElement).value).join('')).toBe('1234');
+    });
+
+    await wrapper.setProps({ length: 6 });
+    await vi.waitFor(() => {
+      const cells = wrapper.findAll('input');
+      expect(cells).toHaveLength(6);
+      expect(cells.map((cell) => (cell.element as HTMLInputElement).value).join('')).toBe('1234');
+    });
+    wrapper.unmount();
+  });
+
+  it('输入后浏览器残留的 DOM 值会被纠正为当前格内容', async () => {
+    const wrapper = mountOtp({ length: 4, modelValue: '12' });
+    const cell = wrapper.findAll('input')[0]!;
+    const element = cell.element as HTMLInputElement;
+    element.addEventListener('input', () => {
+      queueMicrotask(() => {
+        element.value = 'Z';
+      });
+    });
+    element.value = '';
+    await cell.trigger('input');
+    expect(element.value).toBe('');
     wrapper.unmount();
   });
 });
