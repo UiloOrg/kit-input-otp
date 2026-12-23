@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-input-otp/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 一次性验证码输入，支持自动填充、格式化、布尔/字符遮罩、逐字符正则约束、按索引分隔、每格无障碍名称、表单提交与填满自动提交。
 
 - 分类：表单
