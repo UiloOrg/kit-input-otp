@@ -12,7 +12,6 @@
 一次性验证码输入，支持自动填充、格式化、布尔/字符遮罩、逐字符正则约束、按索引分隔、每格无障碍名称、表单提交与填满自动提交。
 
 - 分类：表单
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-input-otp](https://github.com/UiloOrg/kit-input-otp)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/input-otp](https://uiloorg.github.io/kit/zh-CN/components/input-otp)
 
