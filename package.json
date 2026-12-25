@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-input-otp",
   "version": "1.0.0",
-  "description": "Uilo base-vue UInputOtp 一次性验证码输入组件",
+  "description": "UInputOtp one-time code input component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
