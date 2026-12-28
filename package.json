@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-input-otp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "UInputOtp one-time code input component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
