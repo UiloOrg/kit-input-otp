@@ -425,7 +425,15 @@ watch(cellCount, (count) => {
 });
 
 onMounted(() => {
-  if (props.autoFocus) void nextTick(() => focus());
+  if (!props.autoFocus) return;
+  void nextTick(() => {
+    focus();
+    if (rootEl.value?.contains(document.activeElement)) return;
+    if (typeof requestAnimationFrame !== 'function') return;
+    requestAnimationFrame(() => {
+      if (props.autoFocus && rootEl.value?.isConnected) focus();
+    });
+  });
 });
 
 defineExpose({
